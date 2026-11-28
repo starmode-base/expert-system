@@ -46,6 +46,16 @@ export async function login(request: Request) {
       status: 503,
     });
   const config = authConfig();
+  const requestUrl = new URL(request.url);
+  if (requestUrl.origin !== config.origin) {
+    // Host-only transaction cookies must be set on the callback's origin.
+    const canonicalLogin = new URL("/api/auth/login", config.origin);
+    canonicalLogin.searchParams.set(
+      "returnTo",
+      safeReturnTo(requestUrl.searchParams.get("returnTo")),
+    );
+    return redirect(canonicalLogin.href, []);
+  }
   const client = await configuration();
   const token = newToken();
   const state = oidc.randomState();
