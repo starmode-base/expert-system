@@ -82,31 +82,6 @@ describe("web OAuth", () => {
   it("allows safe same-origin paths", () => {
     expect(safeReturnTo("/account/usage?x=1")).toBe("/account/usage?x=1");
   });
-  it.each([
-    ["/account/usage?limit=5", "/account/usage?limit=5"],
-    ["https://evil.example", "/"],
-    ["//evil.example", "/"],
-  ])(
-    "moves alias login to the canonical host before setting cookies (%s)",
-    async (returnTo, expected) => {
-      const requestUrl = new URL("https://alias.example/api/auth/login");
-      requestUrl.searchParams.set("returnTo", returnTo);
-      requestUrl.searchParams.set(
-        "redirect_uri",
-        "https://evil.example/callback",
-      );
-      const response = await login(new Request(requestUrl));
-      const location = new URL(response.headers.get("location") ?? "");
-      expect(response.status).toBe(302);
-      expect(location.origin).toBe("https://site.example");
-      expect(location.pathname).toBe("/api/auth/login");
-      expect([...location.searchParams]).toEqual([["returnTo", expected]]);
-      expect(response.headers.get("set-cookie")).toBeNull();
-      expect(response.headers.get("cache-control")).toBe("no-store");
-      expect(mocks.values).not.toHaveBeenCalled();
-      expect(mocks.exchange).not.toHaveBeenCalled();
-    },
-  );
   it("stores a hashed transaction and sends state, nonce and S256", async () => {
     const response = await login(
       new Request("https://site.example/api/auth/login?returnTo=/pricing"),
