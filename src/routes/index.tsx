@@ -193,7 +193,7 @@ function LandingPage() {
               to="/account"
               className="rounded-full bg-amber-600 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-amber-700"
             >
-              Sign in with OAuth
+              Sign in
             </Link>
             <a
               href="#how-it-works"
@@ -315,7 +315,7 @@ function LandingPage() {
                     1
                   </span>
                   <h3 className="text-sm font-medium text-slate-900">
-                    Sign in with OAuth
+                    Sign in
                   </h3>
                 </div>
                 <p className="mb-4 text-sm leading-relaxed text-slate-600">
