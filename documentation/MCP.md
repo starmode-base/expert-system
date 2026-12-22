@@ -39,6 +39,16 @@ exactly the authenticated user's stable internal `id`, plus optional `email`,
 `name`, and `nickname`. It advertises the OpenAI profile schema and
 `_meta["openai/profile"] = true`. Email is populated only after verified web login.
 
+## Plugin directory requirements
+
+Every tool has a `title` and read-only annotations. Server instructions describe
+coverage only: directories reject metadata that promotes the server or steers the
+model away from other tools. Quota errors state the limit and reset, not an upgrade.
+
+The OpenAI plugin portal issues a domain token. Set it as
+`OPENAI_APPS_CHALLENGE_TOKEN` in Vercel Production and redeploy; the server returns
+it as plain text at `/.well-known/openai-apps-challenge`, or 404 when unset.
+
 ## Wire contract
 
 | REST                                       | MCP tool                       |

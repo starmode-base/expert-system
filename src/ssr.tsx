@@ -8,6 +8,10 @@ import { eventHandler, getWebRequest } from "vinxi/http";
 import { createRouter } from "./router";
 import { oauthMetadata, oauthOptions } from "./server/auth/mcp";
 import { METADATA_PATH } from "./server/auth/config";
+import {
+  OPENAI_CHALLENGE_PATH,
+  openaiChallenge,
+} from "./server/openai-challenge";
 const render = createStartHandler({ createRouter, getRouterManifest })(
   (context) => defaultStreamHandler(context),
 );
@@ -29,5 +33,6 @@ export default eventHandler((event) => {
       headers: { Allow: "GET, OPTIONS" },
     });
   }
+  if (path === OPENAI_CHALLENGE_PATH) return openaiChallenge(request);
   return render(event);
 });
