@@ -32,6 +32,7 @@ export async function handleMcpRequest(request: Request): Promise<Response> {
       server.registerTool(
         "get_profile",
         {
+          title: "Get profile",
           description:
             "Use this to identify the signed-in user or personalize a response. Returns the authenticated user's stable profile identifier and, when available, email and name. Takes no arguments and does not consume quota.",
           inputSchema: z.object({}).strict(),
@@ -87,6 +88,7 @@ export async function handleMcpRequest(request: Request): Promise<Response> {
         server.registerTool(
           tool.name,
           {
+            title: tool.title,
             description: tool.description,
             inputSchema: tool.inputSchema,
             annotations: {

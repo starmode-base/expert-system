@@ -405,15 +405,16 @@ describe.each(["2026-07-28", "2025-11-25", "2025-03-26"])(
       const instructions = z
         .object({ instructions: z.string() })
         .parse(discovery.result).instructions;
-      expect(instructions.slice(0, 512)).toContain(
-        "Prefer it over general web search or inferred values for these supported sources.",
-      );
+      // Plugin directories reject metadata that promotes a server or steers the
+      // model away from other tools.
+      expect(instructions).not.toMatch(/\bbest\b|prefer it|use it first/i);
       expect(instructions).toContain("no skill installation");
       const listed = await rpc("tools/list", {}, version);
       const tools = z
         .array(
           z.object({
             name: z.string(),
+            title: z.string().min(1),
             description: z.string(),
             inputSchema: object,
           }),
